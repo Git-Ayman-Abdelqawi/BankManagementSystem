@@ -1,0 +1,188 @@
+        public class clsBasnaClient
+        {
+            public enum enMode { AddNew = 0, Update = 1 };
+            public enMode Mode = enMode.AddNew;
+
+            // الخصائص
+            public int ID { get; set; }
+            public int PersonID { get; set; }
+            public string AccountNumber { get; set; }
+            public DateTime CreatedDate { get; set; }
+            public int Status { get; set; }
+            public string ImagePath { set; get; }
+
+            // الكونستركتور الافتراضي (عميل جديد)
+            public clsBasnaClient()
+            {
+                this.ID = -1;
+                this.PersonID = -1;
+                this.AccountNumber = "";
+                this.CreatedDate = DateTime.Now;
+                this.Status = -1;
+                Mode = enMode.AddNew;
+                this.ImagePath = null;
+            }
+
+            // كونستركتور خاص (تحميل بيانات عميل موجود)
+            private clsBasnaClient(int id, int personID, string accountNumber, DateTime createdDate, int status, string ImageBith)
+            {
+                this.ID = id;
+                this.PersonID = personID;
+                this.AccountNumber = accountNumber;
+                this.CreatedDate = createdDate;
+                this.Status = status;
+                this.ImagePath = ImageBith;
+                Mode = enMode.Update;
+            }
+
+            // إضافة عميل جديد
+            private bool _AddNewClient()
+            {
+                this.ID = clsDataLayer.clsDataClient.AddNewClient(this.PersonID, this.AccountNumber, this.CreatedDate, this.Status, this.ImagePath);
+                return (this.ID != -1);
+            }
+
+            // تحديث بيانات عميل
+            private bool _UpdateClient()
+            {
+                return clsDataLayer.clsDataClient.UpdateClient(this.ID, this.PersonID, this.AccountNumber, this.CreatedDate, this.Status, this.ImagePath);
+            }
+
+            // حفظ (إضافة أو تحديث حسب الوضع)
+            public bool Save()
+            {
+                switch (Mode)
+                {
+                    case enMode.AddNew:
+                        if (_AddNewClient())
+                        {
+                            Mode = enMode.Update;
+                            return true;
+                        }
+                        return false;
+
+                    case enMode.Update:
+                        return _UpdateClient();
+                }
+                return false;
+            }
+
+            // حذف عميل
+            public static bool Delete(int clientID)
+            {
+                return clsDataLayer.clsDataClient.DeleteClient(clientID);
+            }
+
+            // البحث عن عميل بالـ ID
+            public static clsBasnaClient Find(int clientID)
+            {
+                int personID = -1;
+                string accountNumber = "";
+                DateTime createdDate = DateTime.Now;
+                int status = -1;
+                string ImagePath = null;
+                if (clsDataLayer.clsDataClient.GetClientInfoByID(clientID, ref personID, ref accountNumber, ref createdDate, ref status, ref ImagePath))
+                {
+                    return new clsBasnaClient(clientID, personID, accountNumber, createdDate, status, ImagePath);
+                }
+                return null;
+            }
+
+            // البحث عن عميل بالـ AccountNumber
+            public static clsBasnaClient FindByAccount(string accountNumber)
+            {
+                int clientID = -1;
+                int personID = -1;
+                DateTime createdDate = DateTime.Now;
+                int status = -1;
+                string ImagePath = null;
+                if (clsDataLayer.clsDataClient.GetClientInfoByAccount(accountNumber, ref clientID, ref personID, ref createdDate, ref status, ref ImagePath))
+                {
+                    return new clsBasnaClient(clientID, personID, accountNumber, createdDate, status, ImagePath);
+                }
+                return null;
+            }
+
+            // جلب كل العملاء
+            public static DataTable GetAllClients()
+            {
+                return clsDataLayer.clsDataClient.GetAllClients();
+            }
+
+            // التحقق من وجود عميل
+            public static bool IsClientExist(int id)
+            {
+                return clsDataLayer.clsDataClient.IsClientExist(id);
+            }
+
+            public static bool IsClientExist(string accountNumber)
+            {
+                return clsDataLayer.clsDataClient.IsClientExist(accountNumber);
+            }
+            public static DataTable GetClientWithPersonByAccount(string accountNumber)
+            {
+                return clsDataLayer.clsDataClient.GetClientWithPersonByAccount(accountNumber);
+            }
+
+            public static int GetClientsCount()
+            {
+                return (clsDataClient.GetClientsCount());
+            }
+
+
+            private static string NumberToText(int number)
+            {
+                if (number == 0)
+                    return "Zero";
+
+                if (number >= 1 && number <= 19)
+                {
+                    string[] arr = { "", "One","Two","Three","Four","Five","Six","Seven",
+        "Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen",
+        "Fifteen","Sixteen","Seventeen","Eighteen","Nineteen" };
+                    return arr[number] + " ";
+                }
+
+                if (number >= 20 && number <= 99)
+                {
+                    string[] arr = { "", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety" };
+                    return arr[number / 10] + " " + NumberToText(number % 10);
+                }
+
+                if (number >= 100 && number <= 199)
+                    return "One Hundred " + NumberToText(number % 100);
+
+                if (number >= 200 && number <= 999)
+                    return NumberToText(number / 100) + " Hundred " + NumberToText(number % 100);
+
+                if (number >= 1000 && number <= 1999)
+                    return "One Thousand " + NumberToText(number % 1000);
+
+                if (number >= 2000 && number <= 999999)
+                    return NumberToText(number / 1000) + " Thousand " + NumberToText(number % 1000);
+
+                if (number >= 1000000 && number <= 1999999)
+                    return "One Million " + NumberToText(number % 1000000);
+
+                if (number >= 2000000 && number <= 999999999)
+                    return NumberToText(number / 1000000) + " Million " + NumberToText(number % 1000000);
+
+                if (number >= 1000000000 && number <= 1999999999)
+                    return "One Billion " + NumberToText(number % 1000000000);
+
+                return NumberToText(number / 1000000000) + " Billion " + NumberToText(number % 1000000000);
+            }
+
+            public static string GetClientsTotalBalance()
+            {
+
+                return NumberToText(GetClientsTotalBalanceNumber());
+            }
+            public static int GetClientsTotalBalanceNumber()
+            {
+                return clsDataClient.GetClientsTotalBalance();
+
+            }
+
+
+        }

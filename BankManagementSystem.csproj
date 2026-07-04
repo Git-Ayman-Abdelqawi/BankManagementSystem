@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8F771A64-8245-4ABA-ABEA-58A186CA8062}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>BankManagementSystem</RootNamespace>
+    <AssemblyName>BankManagementSystem</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="clsGlobal.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddEditClient.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddEditClient.Designer.cs">
+      <DependentUpon>frmAddEditClient.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddNewUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddNewUser.Designer.cs">
+      <DependentUpon>frmAddNewUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmCurrency Exchange.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCurrency Exchange.Designer.cs">
+      <DependentUpon>frmCurrency Exchange.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmCurrencyExchange.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCurrencyExchange.Designer.cs">
+      <DependentUpon>frmCurrencyExchange.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmDepositScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDepositScreen.Designer.cs">
+      <DependentUpon>frmDepositScreen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmLogn.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLogn.Designer.cs">
+      <DependentUpon>frmLogn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmTransfer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTransfer.Designer.cs">
+      <DependentUpon>frmTransfer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmUpdateCurrencie.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUpdateCurrencie.Designer.cs">
+      <DependentUpon>frmUpdateCurrencie.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ManageUsersScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ManageUsersScreen.Designer.cs">
+      <DependentUpon>ManageUsersScreen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddEditClient.resx">
+      <DependentUpon>frmAddEditClient.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddNewUser.resx">
+      <DependentUpon>frmAddNewUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCurrency Exchange.resx">
+      <DependentUpon>frmCurrency Exchange.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCurrencyExchange.resx">
+      <DependentUpon>frmCurrencyExchange.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDepositScreen.resx">
+      <DependentUpon>frmDepositScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLogn.resx">
+      <DependentUpon>frmLogn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTransfer.resx">
+      <DependentUpon>frmTransfer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUpdateCurrencie.resx">
+      <DependentUpon>frmUpdateCurrencie.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ManageUsersScreen.resx">
+      <DependentUpon>ManageUsersScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DataAccessLayer\BusinessLayer.csproj">
+      <Project>{3bb0b981-6aa0-4dde-a82a-75e733f4c9f8}</Project>
+      <Name>BusinessLayer</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SettingBtn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SearchIcon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\profile.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\floppy-disk_824523.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\document_12549579.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\profile1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\fast-forward.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\minus_9150001.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\TaskFlowIcon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\manager.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\message.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\phone-call.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\home.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\marker.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\menu-burger.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\edit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Image.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Annotati.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\18860518.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\court_5047535.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\images.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\shield.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\png-clipart-gold-coin-icon-floating-coins-coins-illustration-floating-petals-gold.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\coins_600282.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\lock_12957346.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\lock_17706148.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Hiddin.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\angle-left.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\house_5201751.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\menu-burger1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\magnifying-glass_3721746.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sign_6083463.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sign_60834631.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\data-analytics_4860393.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\exchange_8176428.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\globe_17939298.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tag_7170385.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\money_16783790.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\card_15078025.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\save_3694724.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\save_36947241.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\circle_16596914.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\diagram.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\money_15402084.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\coding_9852086.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\coding_98520861.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\money_167837901.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\globe_179392981.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tag_71703851.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\money_154020841.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\growth_12096498.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\question_16782239.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
